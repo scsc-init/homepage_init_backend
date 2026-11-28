@@ -254,6 +254,7 @@ class SCSCService:
                 .execution_options(synchronize_session=False)
             )
             self.standby_repository.delete_all()
+            self.kv_service.clear_group_recruitment_deadline()
 
         # start of regular semester
         if (

@@ -14,6 +14,8 @@ class KvUpdateBody(BaseModel):
 
 
 class KvService:
+    GROUP_RECRUITMENT_DEADLINE_KEY = "group-recruitment-deadline"
+
     def __init__(self, kv_repository: KeyValueRepositoryDep):
         self.kv_repository = kv_repository
 
@@ -58,6 +60,12 @@ class KvService:
             raise HTTPException(500, detail="enrollment_grant_until is null")
         until_year, until_semester = map(int, grant_until_str.split("-"))
         return until_year, until_semester
+
+    def clear_group_recruitment_deadline(self) -> None:
+        entry = self.kv_repository.get_by_id(self.GROUP_RECRUITMENT_DEADLINE_KEY)
+        if entry is not None:
+            entry.value = ""
+            self.kv_repository.update(entry)
 
 
 KvServiceDep = Annotated[KvService, Depends()]
