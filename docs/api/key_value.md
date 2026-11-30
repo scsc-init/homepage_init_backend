@@ -39,6 +39,7 @@ END;
 | vice-president-name | `XXX;XXX` | 부회장의 이름을 세미콜론으로 concat한 값 |
 | president-phone | `010-xxxx-xxxx` | 회장 전화번호 |
 | vice-president-phone | `010-xxxx-xxxx;010-xxxx-xxxx` | 부회장의 전화번호를 세미콜론으로 concat한 값 |
+| group-recruitment-deadline | `YYYY-MM-DD \|\| ""` | SIG/PIG/소모임 모집 마감일. 운영진 메인 화면의 모집 마감일 관리 패널에서 회장이 설정하며, 학기가 변경되면 자동으로 비워진다. |
 | enrollment_grant_until | `year-semester` | 지금 등록 시 부여할 마지막 등록 학기. 예를 들어, 2026 여름학기로 설정하려면 `2026-2`로 설정한다.  |
 | TEXT_DEPOSIT_ACC | `국민은행 942902-02-054136 (강명석)` | 회비 입금 계좌 안내 문구 |
 | TEXT_DISCORD_INVITE_LINK | `https://discord.gg/SmXFDxA7XE` | 디스코드 초대 링크 |
