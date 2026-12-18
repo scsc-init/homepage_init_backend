@@ -39,7 +39,7 @@ END;
 | vice-president-name | `XXX;XXX` | 부회장의 이름을 세미콜론으로 concat한 값 |
 | president-phone | `010-xxxx-xxxx` | 회장 전화번호 |
 | vice-president-phone | `010-xxxx-xxxx;010-xxxx-xxxx` | 부회장의 전화번호를 세미콜론으로 concat한 값 |
-| group-recruitment-deadline | `YYYY-MM-DD \|\| ""` | SIG/PIG/소모임 모집 마감일. 운영진 메인 화면의 모집 마감일 관리 패널에서 회장이 설정하며, 학기가 변경되면 자동으로 비워진다. |
+| group-recruitment-deadline | `YYYY-MM-DD` 또는 빈 문자열 | SIG/PIG/소모임 모집 마감일. 수정 API는 실제 날짜인 `YYYY-MM-DD` 또는 빈 값만 허용한다. 운영진 메인 화면의 모집 마감일 관리 패널에서 회장이 설정하며, 학기가 변경되면 자동으로 비워진다. |
 | enrollment_grant_until | `year-semester` | 지금 등록 시 부여할 마지막 등록 학기. 예를 들어, 2026 여름학기로 설정하려면 `2026-2`로 설정한다.  |
 | TEXT_DEPOSIT_ACC | `국민은행 942902-02-054136 (강명석)` | 회비 입금 계좌 안내 문구 |
 | TEXT_DISCORD_INVITE_LINK | `https://discord.gg/SmXFDxA7XE` | 디스코드 초대 링크 |
@@ -104,3 +104,4 @@ END;
   - `200 OK`
   - `401/403`: 인증 실패 또는 권한 부족
   - `404 Not Found`: 존재하지 않는 키
+  - `400 Bad Request`: `group-recruitment-deadline` 값이 실제 `YYYY-MM-DD` 날짜나 빈 값이 아닌 경우
