@@ -31,6 +31,7 @@ from src.repositories import (
 from src.util import map_semester_name
 
 from .article import ArticleServiceDep, BodyCreateArticle, BodyUpdateArticle
+from .key_value import KvServiceDep
 from .scsc import ctrl_status_available
 
 
@@ -84,6 +85,7 @@ class SigService:
         tag_repository: TagRepositoryDep,
         user_repository: UserRepositoryDep,
         user_activity_log_repository: UserActivityLogRepositoryDep,
+        kv_service: KvServiceDep,
     ) -> None:
         self.article_service = article_service
         self.sig_repository = sig_repository
@@ -93,6 +95,7 @@ class SigService:
         self.tag_repository = tag_repository
         self.user_repository = user_repository
         self.user_activity_log_repository = user_activity_log_repository
+        self.kv_service = kv_service
 
     def _is_executive(self, user: User) -> bool:
         return user.role >= get_user_role_level("executive")
@@ -393,6 +396,8 @@ class SigService:
         if sig.is_rolling_admission == RollingAdmission.ALWAYS:
             allowed = ctrl_status_available.join_ig_rolling_admission
         elif sig.is_rolling_admission == RollingAdmission.DURING_RECRUITING:
+            if self.kv_service.is_group_recruitment_deadline_passed():
+                raise HTTPException(400, "모집 마감일이 지나 가입할 수 없습니다")
             allowed = ctrl_status_available.join_ig
         else:
             raise HTTPException(400, "해당 시그는 가입을 받지 않습니다")
@@ -466,6 +471,8 @@ class SigService:
         if sig.is_rolling_admission == RollingAdmission.ALWAYS:
             allowed = ctrl_status_available.join_ig_rolling_admission
         elif sig.is_rolling_admission == RollingAdmission.DURING_RECRUITING:
+            if self.kv_service.is_group_recruitment_deadline_passed():
+                raise HTTPException(400, "모집 마감일이 지나 탈퇴할 수 없습니다")
             allowed = ctrl_status_available.join_ig
         else:
             raise HTTPException(400, "해당 시그는 탈퇴를 받지 않는 상태입니다.")
