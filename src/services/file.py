@@ -56,7 +56,11 @@ class FileService:
         if not file_meta:
             raise HTTPException(404, detail="file not found")
         _, ext = split_filename(file_meta.original_filename)
-        return FileResponse(path.join(get_settings().file_dir, f"{file_meta.id}.{ext}"), media_type=file_meta.mime_type, filename=file_meta.original_filename)
+        return FileResponse(
+            path.join(get_settings().file_dir, f"{file_meta.id}.{ext}"),
+            media_type=file_meta.mime_type,
+            filename=file_meta.original_filename,
+        )
 
     async def upload_image(
         self, current_user: User, file: UploadFile = File(...)
@@ -98,7 +102,11 @@ class FileService:
         if not image:
             raise HTTPException(404, detail="image not found")
         _, ext = split_filename(image.original_filename)
-        return FileResponse(path.join(get_settings().image_dir, f"{image.id}.{ext}"))
+        return FileResponse(
+            path.join(get_settings().image_dir, f"{image.id}.{ext}"),
+            media_type=image.mime_type,
+            filename=image.original_filename,
+        )
 
     def get_metadata_by_ids(self, ids: Sequence[str]) -> list[FileMetadata]:
         if not ids:
