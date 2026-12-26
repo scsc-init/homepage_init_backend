@@ -58,7 +58,7 @@ class FileService:
         _, ext = split_filename(file_meta.original_filename)
         return FileResponse(
             path.join(get_settings().file_dir, f"{file_meta.id}.{ext}"),
-            media_type=file_meta.mime_type,
+            media_type=file_meta.mime_type or None,
             filename=file_meta.original_filename,
         )
 
@@ -104,8 +104,9 @@ class FileService:
         _, ext = split_filename(image.original_filename)
         return FileResponse(
             path.join(get_settings().image_dir, f"{image.id}.{ext}"),
-            media_type=image.mime_type,
+            media_type=image.mime_type or None,
             filename=image.original_filename,
+            content_disposition_type="inline",
         )
 
     def get_metadata_by_ids(self, ids: Sequence[str]) -> list[FileMetadata]:
