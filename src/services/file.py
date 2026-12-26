@@ -56,7 +56,7 @@ class FileService:
         if not file_meta:
             raise HTTPException(404, detail="file not found")
         _, ext = split_filename(file_meta.original_filename)
-        return FileResponse(path.join(get_settings().file_dir, f"{file_meta.id}.{ext}"))
+        return FileResponse(path.join(get_settings().file_dir, f"{file_meta.id}.{ext}"), media_type=file_meta.mime_type, filename=file_meta.original_filename)
 
     async def upload_image(
         self, current_user: User, file: UploadFile = File(...)
