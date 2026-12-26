@@ -2,6 +2,10 @@ from typing import Final
 
 from .helper import (
     DepositDTO,
+    DOCUMENT_MIME_TYPES,
+    IMAGE_MIME_TYPES,
+    VALID_DOCUMENT_EXTENSIONS,
+    VALID_IMAGE_EXTENSIONS,
     generate_user_hash,
     get_next_year_semester,
     map_semester_name,
