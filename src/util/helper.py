@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import io
 from datetime import datetime, timedelta, timezone
+from typing import Final
 
 from pydantic import BaseModel, field_validator
 
@@ -14,6 +15,25 @@ map_semester_name = {
     3: "2",
     4: "W",
 }
+
+DOCUMENT_MIME_TYPES: Final[dict[str, str]] = {
+    "pdf": "application/pdf",
+    "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+}
+
+VALID_DOCUMENT_EXTENSIONS: Final[frozenset[str]] = frozenset(DOCUMENT_MIME_TYPES)
+
+IMAGE_MIME_TYPES: Final[dict[str, str]] = {
+    "jpg": "image/jpeg",
+    "jpeg": "image/jpeg",
+    "png": "image/png",
+    "svg": "image/svg+xml",
+    "gif": "image/gif",
+    "webp": "image/webp",
+}
+
+VALID_IMAGE_EXTENSIONS: Final[frozenset[str]] = frozenset(IMAGE_MIME_TYPES)
 
 
 def split_filename(filename: str) -> tuple[str, str]:

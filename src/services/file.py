@@ -8,7 +8,15 @@ from fastapi.responses import FileResponse
 from src.core import get_settings, logger
 from src.model import FileMetadata, User
 from src.repositories import FileMetadataRepositoryDep
-from src.util import create_uuid, split_filename, validate_and_read_file
+from src.util import (
+    DOCUMENT_MIME_TYPES,
+    IMAGE_MIME_TYPES,
+    VALID_DOCUMENT_EXTENSIONS,
+    VALID_IMAGE_EXTENSIONS,
+    create_uuid,
+    split_filename,
+    validate_and_read_file,
+)
 
 
 class FileService:
@@ -22,7 +30,7 @@ class FileService:
         self, current_user: User, file: UploadFile = File(...)
     ) -> FileMetadata:
         content, basename, ext, mime_type = await validate_and_read_file(
-            file, valid_ext=frozenset({"pdf", "docx", "pptx"})
+            file, valid_ext=VALID_DOCUMENT_EXTENSIONS
         )
         uuid = create_uuid()
         with open(path.join(get_settings().file_dir, f"{uuid}.{ext}"), "wb") as fp:
@@ -56,7 +64,11 @@ class FileService:
         if not file_meta:
             raise HTTPException(404, detail="file not found")
         _, ext = split_filename(file_meta.original_filename)
-        return FileResponse(path.join(get_settings().file_dir, f"{file_meta.id}.{ext}"))
+        return FileResponse(
+            path.join(get_settings().file_dir, f"{file_meta.id}.{ext}"),
+            media_type=DOCUMENT_MIME_TYPES.get(ext, "application/octet-stream"),
+            filename=file_meta.original_filename,
+        )
 
     async def upload_image(
         self, current_user: User, file: UploadFile = File(...)
@@ -64,7 +76,7 @@ class FileService:
         content, basename, ext, mime_type = await validate_and_read_file(
             file,
             valid_mime_type="image/",
-            valid_ext=frozenset({"jpg", "jpeg", "png", "svg", "gif", "webp"}),
+            valid_ext=VALID_IMAGE_EXTENSIONS,
         )
 
         uuid = create_uuid()
@@ -98,7 +110,12 @@ class FileService:
         if not image:
             raise HTTPException(404, detail="image not found")
         _, ext = split_filename(image.original_filename)
-        return FileResponse(path.join(get_settings().image_dir, f"{image.id}.{ext}"))
+        return FileResponse(
+            path.join(get_settings().image_dir, f"{image.id}.{ext}"),
+            media_type=IMAGE_MIME_TYPES.get(ext, "application/octet-stream"),
+            filename=image.original_filename,
+            content_disposition_type="inline",
+        )
 
     def get_metadata_by_ids(self, ids: Sequence[str]) -> list[FileMetadata]:
         if not ids:
